@@ -7,6 +7,8 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: 'jsdom',
+      /// One jsdom per worker rather than per file, while each file still runs in its own context.
+      pool: 'vmThreads',
       /// The e2e specs are Playwright's and share the .spec.ts suffix, so vitest would otherwise
       /// pick them up and fail on an import it has no runner for.
       exclude: [...configDefaults.exclude, 'e2e/*'],

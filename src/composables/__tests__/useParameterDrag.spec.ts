@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useParameterDrag } from '@/composables/useParameterDrag'
 import { definitionFor, valueToNormalised, type ParameterDefinition } from '@/models/granular.model'
 
@@ -18,7 +18,8 @@ function pointer(type: string, position: { x?: number; y?: number; shift?: boole
 }
 
 function draggableTarget() {
-  const target = document.createElement('div')
+  /// Pointer capture is refused on an element outside the document, as it is in a browser.
+  const target = document.body.appendChild(document.createElement('div'))
   const changes: number[] = []
   const gestures: string[] = []
 
@@ -37,6 +38,8 @@ function draggableTarget() {
 }
 
 describe('useParameterDrag', () => {
+  afterEach(() => document.body.replaceChildren())
+
   it('brackets the gesture, so the host records it as an edit', () => {
     const surface = draggableTarget()
 

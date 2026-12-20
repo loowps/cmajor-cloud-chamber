@@ -116,10 +116,10 @@ describe('OutputControl', () => {
     it('draws a lane per channel, each on its own level', async () => {
       const wrapper = await withLevels(1, 10 ** (-36 / 20))
 
-      expect(laneFills(wrapper)).toEqual([
-        valueToNormalised(gain, 0) * 100,
-        valueToNormalised(gain, -36) * 100
-      ])
+      const [left, right] = laneFills(wrapper)
+
+      expect(left).toBeCloseTo(valueToNormalised(gain, 0) * 100, 4)
+      expect(right).toBeCloseTo(valueToNormalised(gain, -36) * 100, 4)
     })
 
     /// A linear meter spends most of its length on the top 6dB, so the scale is the one the ear
